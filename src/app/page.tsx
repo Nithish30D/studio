@@ -13,7 +13,7 @@ import { Logo } from '@/components/icons';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 
 const suggestedMovies = [
   'Inception',
@@ -30,6 +30,17 @@ export default function Home() {
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const movieId = searchParams.get('movieId');
+    if (movieId) {
+      const movie = movies.find(m => m.id === movieId);
+      if (movie) {
+        handleSelectMovie(movie);
+      }
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -180,6 +191,7 @@ export default function Home() {
                   movie={movie}
                   className="animate-fade-in"
                   style={{ animationDelay: `${index * 100}ms` }}
+                  onClick={() => handleSelectMovie(movie)}
                 />
               ))}
             </div>
