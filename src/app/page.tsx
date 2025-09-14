@@ -11,6 +11,9 @@ import { MovieCard } from '@/components/movie-card';
 import { RecommendationSkeleton } from '@/components/recommendation-skeleton';
 import { Logo } from '@/components/icons';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
+import { cn } from '@/lib/utils';
+import { usePathname } from 'next/navigation';
 
 const suggestedMovies = [
   'Inception',
@@ -26,6 +29,7 @@ export default function Home() {
   const [recommendations, setRecommendations] = useState<Movie[]>([]);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
+  const pathname = usePathname();
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -76,8 +80,18 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-14 max-w-screen-2xl items-center">
-          <Logo />
+        <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
+          <div className="flex items-center gap-6">
+            <Logo />
+            <nav className="hidden md:flex items-center gap-4">
+              <Link href="/" className={cn("text-sm font-medium transition-colors hover:text-primary", pathname === '/' ? 'text-primary' : 'text-muted-foreground')}>
+                Home
+              </Link>
+              <Link href="/movies" className={cn("text-sm font-medium transition-colors hover:text-primary", pathname === '/movies' ? 'text-primary' : 'text-muted-foreground')}>
+                Movies
+              </Link>
+            </nav>
+          </div>
         </div>
       </header>
       <main className="flex-1">
