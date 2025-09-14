@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo, useTransition } from 'react';
 import Image from 'next/image';
 import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { movies, type Movie } from '@/lib/data';
 import { getRecommendedMovies } from './actions';
@@ -10,6 +11,13 @@ import { MovieCard } from '@/components/movie-card';
 import { RecommendationSkeleton } from '@/components/recommendation-skeleton';
 import { Logo } from '@/components/icons';
 import { useToast } from '@/hooks/use-toast';
+
+const suggestedMovies = [
+  'Inception',
+  'The Matrix',
+  'Pulp Fiction',
+  'The Dark Knight',
+];
 
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -56,6 +64,13 @@ export default function Home() {
         })
       }
     });
+  };
+  
+  const handleSuggestionClick = (movieTitle: string) => {
+    const movie = movies.find(m => m.title === movieTitle);
+    if (movie) {
+      handleSelectMovie(movie);
+    }
   };
 
   return (
@@ -113,6 +128,24 @@ export default function Home() {
               </div>
             )}
           </div>
+
+          {!selectedMovie && !searchTerm && (
+            <div className="text-center mt-6">
+              <p className="text-muted-foreground mb-3">Or try one of these:</p>
+              <div className="flex justify-center gap-2 flex-wrap">
+                {suggestedMovies.map(title => (
+                  <Button
+                    key={title}
+                    variant="outline"
+                    className="rounded-full"
+                    onClick={() => handleSuggestionClick(title)}
+                  >
+                    {title}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
           
           <div className="mt-12">
             {selectedMovie && (
